@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Page • Paper recovery desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ec;color:#183c32;font:16px/1.45 system-ui,sans-serif}main,nav{max-width:1100px;margin:auto;padding:0 24px}nav,.row,header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding-block:18px}header{border-bottom:1px solid #d5d8cb;display:block}strong{font: bold 27px Georgia;letter-spacing:-1px}strong i{color:#d44c26}button,select,input{font:inherit;min-height:44px;padding:10px 15px;border:1px solid #cbd2c7;border-radius:10px;color:inherit;background:#fff}button{cursor:pointer;font-weight:650;font-size:14px}button:hover{border-color:#326952;box-shadow:0 2px 5px #163a3222}button:disabled{opacity:.42;cursor:default}button.active,.primary{background:#154d3c;color:white;border-color:#154d3c}.tab{border-radius:30px}small,label,.eyebrow{font-size:13px;font-weight:650}.eyebrow{letter-spacing:1.7px;text-transform:uppercase;font-size:11px}.hero{display:flex;position:relative;overflow:hidden;background:#153f33;color:#fffdf0;border-radius:22px;margin:22px 0;padding:28px 34px;align-items:center;justify-content:space-between}.hero .eyebrow{color:#d4eb96}h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,4vw,49px)/1.1 Georgia;letter-spacing:-1.6px;margin:8px 0 12px}h1 em{color:#d4eb96}h2{font:normal 26px Georgia;letter-spacing:-.6px}h3{font-size:17px}p{font-size:14px;color:#566961}.hero p{color:#dfebe3}.hero svg{width:210px;height:136px}.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stats section{padding:15px 22px}.stats b{display:block;font:normal 34px Georgia;margin:4px 0}.stats section:last-child{background:#dfedb7}.grid{grid-template-columns:1fr 1fr;margin-top:16px}section{background:#fffef9;border:1px solid #d8dccf;border-radius:18px;padding:23px}form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}label{display:grid;gap:5px}form>*{min-width:0}input,select{width:100%;min-width:0}.wide{grid-column:1/-1}.formula{border-radius:13px;background:#eff2e6;padding:14px 16px;margin:12px 0;font-size:15px}.formula b{font-size:22px}.muted{color:#536a5e}.line{height:9px;border-radius:12px;background:#d6ded2;overflow:hidden;margin:10px 0}.line div{height:100%;background:#357b5f}.collect{margin-top:16px}.item{padding:12px 0;border-top:1px solid #e3e5db;font-size:14px}.item:first-child{margin-top:14px}.item button{min-height:36px;padding:6px 10px}.notice{color:#924011;font-size:13px;margin:12px 0}.pill{background:#fae4c8;padding:5px 10px;color:#844217;border-radius:20px}footer{padding:20px 0 44px;font-size:13px;color:#51665b}#msg{font-size:14px;margin-top:10px;font-weight:600}#msg:empty{display:none}#make{width:100%}button:focus-visible{outline:3px solid coral} @media(max-width:720px){main,nav{padding-inline:13px}.hero svg{display:none}.hero{padding:22px;margin:14px 0}.grid{grid-template-columns:1fr}.stats{gap:6px}.stats section{padding:10px}.stats b{font-size:26px}.stats p,.stats small{font-size:11px}.row{gap:7px}section{padding:16px}nav{gap:6px}button,input,select{padding:9px}nav button{font-size:12px}strong{font-size:23px}}
+</style>
+<header><nav><strong>Last <i>Page.</i></strong><div class="row"><button id="demo" class="tab">Demo data</button><button id="real" class="tab">My drive</button></div></nav></header>
+<main>
+<div class="hero"><div><div class="eyebrow">School paper recovery &nbsp; / &nbsp; <span id="mode"></span></div><h1>Give blank sheets <em>a second life.</em></h1><p>Collect clean paper. Bind it into notebooks. Track what reaches students.</p></div>
+<svg viewBox="0 0 210 140" aria-hidden="true"><g transform="rotate(11 130 60)"><rect x="86" y="6" width="102" height="123" rx="6" fill="#f28451"/><rect x="96" y="14" width="85" height="107" fill="#fff9e7"/><path d="M106 35h66m-66 14h66m-66 14h66m-66 14h66m-66 14h66" stroke="#abc4a6" stroke-width="2"/></g><g transform="rotate(-12 80 70)"><rect x="34" y="17" width="105" height="117" rx="7" fill="#edf0d6"/><rect x="33" y="11" width="105" height="117" rx="7" fill="#c5e683"/><path d="M48 11v117" stroke="#739750" stroke-width="2"/><path d="M25 28h14m-14 17h14m-14 17h14m-14 17h14m-14 17h14m-14 17h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M89 96Q43 91 73 51Q95 61 89 96M90 88Q82 45 122 41Q133 76 90 88" fill="#195640"/><path d="M91 105Q87 76 113 53M91 98L73 67" fill="none" stroke="#fff" stroke-width="2"/></g></svg></div>
+<div class="stats"><section><small>Collected</small><b id="total"></b><p>original sheets</p></section><section><small>In stock</small><b id="stock"></b><p>A5 sheets available</p></section><section><small>Delivered</small><b id="sent"></b><p>A5 notebooks</p></section></div>
+<div class="grid">
+<section><h2>1. Log a collection</h2><p>Count only clean sheets blank on both sides.</p>
+<form id="intake"><label>Collection point<select id="place"><option>Library</option><option>Art room</option><option>Classroom</option><option>School office</option></select></label><label>Paper size<select id="size"><option>A5</option><option>A4</option></select></label><label class="wide">Usable sheets<input id="qty" type="number" inputmode="numeric" min="1" max="9999" step="1" required placeholder="Enter a whole number"></label><p class="wide" id="yieldText"></p><button class="primary wide">Add to stock</button></form></section>
+<section><h2>2. Plan a binding run</h2><p>One notebook uses 20 A5 sheets, or 40 writing pages.</p><div class="formula" id="plan"></div>
+<form id="bind"><label>Destination<select id="dest"><option>Reading club</option><option>After-school class</option><option>Student centre</option></select></label><label>Notebooks bound<input type="number" min="1" step="1" id="count" required value="1"></label><button class="wide primary" id="make">Record bound notebooks</button></form></section>
+</div>
+<div role="status" id="msg"></div>
+<section class="collect"><div class="row"><h2>3. Confirm handoffs</h2><small id="rate"></small></div><p>Confirm only after the receiving group has the notebooks.</p><div id="batches"></div></section>
+<section class="collect"><div class="row"><h2>Activity log</h2><button id="export">Export CSV ↓</button></div><div id="log"></div><div class="row"><button id="undo">Undo last entry</button><button id="reset">Reset demo</button></div></section>
+<footer><p id="local"></p><br>Counting method · Each accepted A4 sheet is cut into two A5 sheets without loss. One A5 sheet counts once. Delivery rate = A5 sheets delivered ÷ A5 sheets collected. Covers and binding materials are excluded. Keep personal information off paper and out of the log.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), key='lastpage-drive-1'
+const seed=()=>[{kind:'Intake',site:'Library',size:'A4',n:46,date:'Example 1'},{kind:'Intake',site:'Art room',size:'A5',n:25,date:'Example 2'},{kind:'Bind',site:'Reading club',n:3,date:'Example 3',id:3}]
+let examples,demo=true,data=seed(),drive=[],capacity=0,storage=true
+try{drive=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify(drive))}catch{storage=false}
+const sheets=e=>e.n*(e.size==='A4'?2:1)
+function status(t){$('msg').textContent=t}
+function preview(){let n=$('qty').valueAsNumber;$('yieldText').textContent=$('qty').checkValidity()&&n>0?'Adds '+n*($('size').value==='A4'?2:1)+' A5 sheets.': 'Cut each full A4 sheet into two A5 sheets before binding.'}
+function render(){
+ let raw=0,all=0,bound=0,sent=0,delivered=new Set()
+ for(const e of data){if(e.kind==='Intake'){raw+=e.n;all+=sheets(e)}else if(e.kind==='Bind')bound+=e.n;else{sent+=e.n;delivered.add(e.id)}}
+ const stock=all-bound*20;capacity=Math.floor(stock/20)
+ $('total').textContent=raw;$('stock').textContent=stock;$('sent').textContent=sent
+ $('mode').textContent=demo?'Demo • simulated data':'My drive • local records'
+ for(let id of ['demo','real']){$(id).classList.toggle('active',(id==='demo')===demo);$(id).setAttribute('aria-pressed',(id==='demo')===demo)}
+ $('plan').innerHTML='<b>'+capacity+' possible</b> · '+stock%20+' sheets left over<div class="line"><div style="width:'+stock%20*5+'%"></div></div>'+ (20-stock%20)+' more A5 sheets for '+(capacity+1)+' notebooks.'
+ $('count').max=capacity;$('make').disabled=capacity===0;$('count').disabled=!capacity
+ $('rate').textContent=all?(sent*2000/all).toFixed(1)+'% of paper delivered':'No intake yet'
+ const items=data.filter(e=>e.kind==='Bind').reverse()
+ $('batches').innerHTML=items.map(e=>'<div class="row item"><div><b>'+e.site+'</b> · '+e.n+' notebooks<p>Batch '+e.id+' · '+e.n*20+' A5 sheets</p></div>'+(delivered.has(e.id)?'<small>✓ Delivered</small>':'<button class="primary" data-batch="'+e.id+'">Confirm delivery</button>')+'</div>').join('')||'<p class="notice">Bind your first batch to see it here.</p>'
+ $('log').innerHTML=data.slice().reverse().map(e=>'<div class="row item"><span><b>'+e.kind+'</b> · '+e.site+' · '+e.n+' '+(e.size?e.size+' sheets':'notebooks')+'</span><small class="muted">'+e.date+'</small></div>').join('')||'<p class="notice">Ready for the first collection.</p>'
+ $('reset').hidden=!demo;$('undo').disabled=$('export').disabled=!data.length
+ $('local').textContent=demo?'Demo records are fictional. Switch to My drive for a separate ledger.':storage?'Saved only in this browser. Export a CSV backup before clearing browser data.':'Storage unavailable. Export CSV before leaving this page.'
+ preview()
+}
+function save(t){if(!demo){try{localStorage.setItem(key,JSON.stringify(data))}catch{storage=false}}render();status(t)}
+function add(e,t){data.push({...e,date:demo?'Example '+(data.length+1):new Date().toISOString().slice(0,16).replace('T',' ')+' UTC'});save(t)}
+$('qty').oninput=$('size').onchange=preview
+$('intake').onsubmit=e=>{e.preventDefault();let n=$('qty').valueAsNumber;add({kind:'Intake',n,site:$('place').value,size:$('size').value},'Collection recorded.');$('qty').value='';preview()}
+$('bind').onsubmit=e=>{e.preventDefault();let n=$('count').valueAsNumber;if(!Number.isInteger(n)||n<1||n>capacity)return;add({kind:'Bind',n,site:$('dest').value,id:data.length+1},'Batch recorded. Confirm the handoff below.');$('count').value=1}
+$('batches').onclick=e=>{let id=Number(e.target.dataset.batch),b=data.find(x=>x.kind==='Bind'&&x.id===id);if(!b||data.some(x=>x.id===id&&x.kind==='Deliver'))return;add({...b,kind:'Deliver'},'Delivery recorded.')}
+$('undo').onclick=()=>{if(data.length&&confirm('Remove the most recent record?')){data.pop();save('Last entry removed.')}}
+$('reset').onclick=()=>{data=seed();save('Demo reset.')}
+function change(d){if(d===demo)return;if(d)data=examples;else{examples=data;data=drive}demo=d;$('intake').reset();$('bind').reset();status('');render()}
+$('demo').onclick=()=>change(true);$('real').onclick=()=>change(false)
+$('export').onclick=()=>{let rows=['ledger,time,action,location,batch,quantity,unit,A5_equivalent',...data.map(e=>[demo?'SIMULATED':'LOCAL',e.date,e.kind,e.site,e.id||'',e.n,e.size||'notebooks',e.size?sheets(e):e.n*20].join(','))];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download=demo?'demo-paper.csv':'paper-drive.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+render()
+</script></html>
